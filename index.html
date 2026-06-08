@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نمونه سوال نهایی</title>
+
+
+  <!-- فونت و آیکون‌ها -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="logo.jpg" type="image/jpg">
+
+
+  <style>
+    @font-face {
+      font-family: "btitr";
+      src: url(Shabnam.ttf);
+    }
+
+
+
+    :root {
+      --bg-color: #fafafa;
+      --text-color: #222;
+      --primary: #1bc59b;
+      --card-bg: #fff;
+      --header-bg: #fff;
+      --footer-bg: #333;
+    }
+
+
+    body.dark {
+      --bg-color: #121212;
+      --text-color: #eee;
+      --primary: #1bc59b;
+      --card-bg: #1e1e1e;
+      --header-bg: #1b1b1b;
+      --footer-bg: #111;
+    }
+
+
+    body {
+      margin: 0;
+      font-family: "btitr";
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      scroll-behavior: smooth;
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+
+    /* ----- هدر ----- */
+    header {
+      background-color: var(--header-bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background 0.4s;
+    }
+
+
+    header h1 {
+      margin: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+
+    #themeToggle {
+      background-color: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 1.3em;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+
+    #themeToggle:hover {
+      transform: rotate(20deg);
+    }
+
+
+    /* ----- دکمه همبرگری ----- */
+    #menuToggle {
+      display: none;
+      font-size: 1.5em;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+
+    /* ----- منوی موبایلی ----- */
+    .mobile-nav{
+  position:fixed;
+  top:0;
+  left:-280px;
+  right:auto;
+  width:260px;
+  height:100vh;
+  background:var(--card-bg);
+  display:flex;
+  flex-direction:column;
+  padding-top:80px;
+  transition:.35s ease;
+  z-index:1000;
+  box-shadow:5px 0 20px rgba(0,0,0,.15);
+  border-radius:0 15px 15px 0;
+}
+
+.mobile-nav.active{
+  left:0;
+}
+
+.mobile-nav a,
+.mobile-nav button{
+  padding:18px 25px;
+  text-decoration:none;
+  color:var(--text-color);
+  border:none;
+  background:none;
+  text-align:right;
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.mobile-nav a:hover,
+.mobile-nav button:hover{
+  background:var(--primary);
+  color:#fff;
+}
+
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+  z-index:999;
+}
+
+.menu-overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+
+
+    .mobile-nav a:hover {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+
+    /* ----- بنر ----- */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), #0a4637);
+      color: #fff;
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+
+    .hero h2 {
+      font-size: 2.4em;
+      margin-bottom: 10px;
+    }
+
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      background-color: #fff;
+      color: var(--primary);
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+    }
+    .btn:hover {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+
+    /* ----- محصولات ----- */
+    .products {
+      padding: 50px 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+
+    .product {
+      background: var(--card-bg);
+      text-align: center;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+
+    .product img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+    .product:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+
+    /* ----- درباره ----- */
+    .about {
+      background: var(--card-bg);
+      padding: 60px 30px;
+      text-align: center;
+      transition: background-color 0.3s;
+    }
+
+
+    .about h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+
+    footer {
+      background-color: var(--footer-bg);
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      transition: background 0.3s;
+    }
+
+
+    footer .social-icons {
+      margin-bottom: 10px;
+    }
+
+
+    footer .social-icons a {
+      color: #fff;
+      margin: 0 12px;
+      font-size: 1.4em;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+
+
+    footer .social-icons a:hover {
+      color: var(--primary);
+    }
+
+
+    /* ----- واکنش‌گرا ----- */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      #menuToggle { display: block; }
+      .hero h2 { font-size: 2em; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- هدر -->
+  <header>
+    <h1> نمونه سوال نهایی </h1>
+
+
+    <nav>
+      <a href="#about">درباره‌ ما</a>
+      <a href="#products">فایل ها</a>
+      <a href="#home">خانه</a>
+      <button id="themeToggle" title="تغییر حالت"><i class="fa-solid fa-moon"></i></button>
+    </nav>
+
+
+    <button id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+  </header>
+
+
+  <!-- منوی موبایلی -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home">خانه</a>
+    <a href="#products">فایل ها</a>
+    <a href="#about">درباره‌ ما</a>
+    <button id="mobileThemeToggle" title="تغییر حالت"><i class="fa-solid fa-moon"></i></button>
+  </div>
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+
+  <!-- بنر -->
+  <section class="hero" id="home">
+    <h2> نمونه سوال نهایی</h2>
+    <p> شبه نهایی تهران | زود بیست ماز  |  بیستیم ماز </p>
+    <a href="#products" class="btn">مشاهده فایل ها</a>
+  </section>
+
+
+  <!-- محصولات -->
+  <section class="products" id="products">
+    <a href="./1/index.html" class="product , btn">
+      <img src="فایل1.jpg" alt="فایل ۱">
+      <h3>  شبه نهایی تهران</h3>
+      <p> تمام سوالات شبیه نهایی تهران رشته ریاضی و تجربی با پاسخبرگ و پاسخنامه</p>
+    </a>
+    <a href="./2/index.html" class="product , btn">
+      <img src="فایل2.jpg" alt="فایل ۲">
+      <h3>  زود بیست ماز</h3>
+      <p> تمام سوالات زود بیست ماز رشته ریاضی </p>
+    </a>
+    <a href="./3/index.html" class="product , btn">
+      <img src="فایل3.jpg" alt="فایل ۳">
+      <h3>  بیستیم خیلی سبز</h3>
+      <p>تمام سوالات کتاب بیستیم خیلی سبز رشته ریاضی </p>
+    </a>
+  </section>
+
+
+  <!-- درباره ما -->
+  <section class="about" id="about">
+    <h2>درباره ما </h2>
+    <p>کانال ما در روبیکا</p>
+    <p>@nemone_nahaei</p>
+  </section>
+
+
+  <!-- فوتر -->
+  <footer id="contact">
+    <p> نمونه سوال نهایی |   کلیه حقوق محفوظ است   </p>
+  </footer>
+
+
+  <!-- JS -->
+  <script>
+// دارک مود
+const body = document.body;
+const toggleBtn = document.getElementById('themeToggle');
+const mobileToggleBtn = document.getElementById('mobileThemeToggle');
+
+function toggleTheme() {
+  body.classList.toggle('dark');
+
+  document
+    .querySelectorAll('#themeToggle i, #mobileThemeToggle i')
+    .forEach(icon => {
+      icon.classList.toggle('fa-moon');
+      icon.classList.toggle('fa-sun');
+    });
+}
+
+toggleBtn.addEventListener('click', toggleTheme);
+mobileToggleBtn.addEventListener('click', toggleTheme);
+
+// منوی موبایل
+const menuBtn = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+const overlay = document.getElementById('menuOverlay');
+
+menuBtn.addEventListener('click', () => {
+
+  mobileNav.classList.toggle('active');
+  overlay.classList.toggle('active');
+
+  if (mobileNav.classList.contains('active')) {
+    menuBtn.innerHTML =
+      '<i class="fa-solid fa-xmark"></i>';
+  } else {
+    menuBtn.innerHTML =
+      '<i class="fa-solid fa-bars"></i>';
+  }
+
+});
+
+function closeMenu() {
+
+  mobileNav.classList.remove('active');
+  overlay.classList.remove('active');
+
+  menuBtn.innerHTML =
+    '<i class="fa-solid fa-bars"></i>';
+}
+
+overlay.addEventListener('click', closeMenu);
+
+document
+  .querySelectorAll('.mobile-nav a')
+  .forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+</script>
+</body>
+</html>
